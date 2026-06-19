@@ -1,29 +1,50 @@
-# File Organizer
+# Smart File Organizer
 
-A small Python automation script that sorts files in a folder into category folders such as `Documents`, `Images`, `Videos`, `Audio`, `Archives`, `Spreadsheets`, `Code`, and `Other`.
+A Python automation script that organizes files from the Downloads folder into category folders using rules stored in `rules.json`.
+
+## Features
+
+- Loads file sorting rules from `rules.json`
+- Supports dry-run mode before moving files
+- Writes actions to `logs.txt`
+- Creates category folders automatically
+- Sends unknown file types to `Others`
+
+## Project Structure
+
+```text
+file-organizer/
+  organizer.py
+  rules.json
+  logs.txt
+  README.md
+```
 
 ## Usage
 
 From this folder:
 
 ```powershell
-cd automation-projects\file-organizer
+python organizer.py
 ```
 
-Preview what would change:
+When prompted, choose dry-run mode first:
 
-```powershell
-python organizer.py "C:\path\to\folder"
+```text
+Dry run mode? (y/n): y
 ```
 
-Actually move the files:
+Choose `n` only when you are ready to move files.
 
-```powershell
-python organizer.py "C:\path\to\folder" --apply
+## Rules
+
+Edit `rules.json` to add or change file categories:
+
+```json
+{
+  "Images": [".jpg", ".jpeg", ".png", ".gif"],
+  "Documents": [".pdf", ".docx", ".txt", ".xlsx"],
+  "Videos": [".mp4", ".mov", ".avi"],
+  "Music": [".mp3", ".wav"]
+}
 ```
-
-## Notes
-
-- Folders are ignored.
-- Existing files are not overwritten. If a destination file already exists, the script appends a number to the filename.
-- The script previews changes by default so you can check the result before moving files.
