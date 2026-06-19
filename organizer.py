@@ -53,6 +53,9 @@ def organize_files(dry_run=False):
                 print(f"Moved: {file} -> {category}")
                 log_action(f"Moved: {file} -> {category}")
 
+def run_organizer(dry_run=False):
+    organize_files(dry_run)
+
 # Run program
 if __name__ == "__main__":
     print("Starting Smart File Organizer")
